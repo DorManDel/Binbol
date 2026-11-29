@@ -140,12 +140,18 @@ async function exportStandalone(){
    showSettings(false);
    const cssNode=document.querySelector('style[data-binbol-app]');
    const jsNode=document.querySelector('script[data-binbol-app]');
+   const cssExtraNode=document.querySelector('style[data-binbol-enhancements]');
+   const jsExtraNode=document.querySelector('script[data-binbol-enhancements]');
    const css=cssNode?.textContent||await (await fetch('assets/app.css')).text();
    const js=jsNode?.textContent||await (await fetch('assets/app.js')).text();
-   if(!css||!js)throw Error('Could not load source files');
+   const cssExtra=cssExtraNode?.textContent||await (await fetch('assets/enhancements.css')).text();
+   const jsExtra=jsExtraNode?.textContent||await (await fetch('assets/enhancements.js')).text();
+   if(!css||!js||!cssExtra||!jsExtra)throw Error('Could not load source files');
    let html='<!doctype html>\n'+document.documentElement.outerHTML;
    html=html.replace(/<link rel="stylesheet" href="assets\/app.css">/,'<style data-binbol-app>'+css+'</style>');
    html=html.replace(/<script src="assets\/app.js" defer><\/script>/,'<script data-binbol-app>'+js+'<\/script>');
+   html=html.replace(/<link rel="stylesheet" href="assets\/enhancements.css">/,'<style data-binbol-enhancements>'+cssExtra+'</style>');
+   html=html.replace(/<script src="assets\/enhancements.js" defer><\/script>/,'<script data-binbol-enhancements>'+jsExtra+'<\/script>');
    // On an already-standalone file, replace existing inline CSS/JS with current source.
    if(!html.includes('data-binbol-app'))throw Error('Cannot bundle page');
    html=html.replace(/(<script data-binbol-app(?:="")?>)/,'<script>window.__BINBOL_SITE_PRESET__ = '+JSON.stringify(getConfig()).replace(/</g,'\\u003c')+';<\/script>$1');
