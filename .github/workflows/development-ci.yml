@@ -14,6 +14,11 @@ jobs:
         run: |
           node --check assets/app.js
           node --check assets/enhancements.js
+          node --check assets/ux-v12.js
+          node --check assets/memory-core.js
+          node --check assets/memory-lab.js
+          node --check assets/labs-v12.js
+          node tests/memory-core.test.cjs
           python3 - <<'PY'
           from pathlib import Path
           import json, hashlib
@@ -24,9 +29,9 @@ jobs:
           assert home.count('href="workspace.html#lab"') >= 1
           assert home.count('href="workspace.html#discover"') >= 1
           work=Path('workspace.html').read_text()
-          for path in ('assets/enhancements.css','assets/enhancements.js','dev.html'):
+          for path in ('assets/enhancements.css','assets/enhancements.js','assets/memory-core.js','assets/memory-lab.js','assets/ux-v12.js','design/blueprint-v12.html','docs/BLUEPRINT_V12_HE.md','dev.html'):
               assert Path(path).is_file(), f'Missing {path}'
-          for ident in ('v11Projects','v11MessageInput','v11NetworkFold','screen-explorer'):
+          for ident in ('v11Projects','v11MessageInput','v11NetworkFold','screen-explorer','bbMemoryLab','bbXorBits','bbGlyphContainer'):
               assert ident in work, f'Missing component {ident}'
           print('Structure & approved Home checks passed.')
           PY
@@ -38,10 +43,13 @@ jobs:
             index.html
             workspace.html
             BinBol-All-in-One-Preview.html
+            BinBol-All-in-One-v1.2.html
             home-approved-original.html
             assets/
             dev.html
             docs/
+            design/
+            tests/
             project-manifest.json
             README.md
           retention-days: 21

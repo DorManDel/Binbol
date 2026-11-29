@@ -1,0 +1,42 @@
+/* BinBol v1.2: shared shell, consistent icons and scoped UX improvements. */
+:root{--bb-ui-surface:rgba(5,26,32,.76);--bb-ui-border:rgba(127,231,218,.24);--bb-ui-radius:22px;--bb-icon-size:20px}
+.bb-icon{display:inline-block;width:var(--bb-icon-size);height:var(--bb-icon-size);vertical-align:middle;flex-shrink:0;fill:none;stroke:currentColor;stroke-width:1.85;stroke-linecap:round;stroke-linejoin:round}
+.bb-icon.brand-github{fill:currentColor;stroke:none}
+.bb-nav-links a,.bb-nav-links button{white-space:nowrap}
+.bb-account-menu{position:relative;display:flex;align-items:center}
+.bb-menu-trigger{display:grid;place-items:center;min-width:43px;min-height:43px;border-radius:50%;border:1px solid var(--bb-ui-border);background:var(--bb-ui-surface);color:#ddfbf8;cursor:pointer;backdrop-filter:blur(16px)}
+.bb-menu-trigger:hover,.bb-menu-trigger:focus-visible{box-shadow:0 0 0 2px #50e6ca4a;outline:none}
+.bb-menu{position:absolute;z-index:300;right:0;top:calc(100% + 12px);width:min(340px,calc(100vw - 20px));border-radius:20px;padding:12px;border:1px solid #87e7d74a;background:linear-gradient(140deg,#071e27f7,#13142cf5);box-shadow:0 22px 65px #000c;backdrop-filter:blur(25px)}
+.bb-menu[hidden],.bb-user-panel[hidden]{display:none!important}
+.bb-menu h3{font-size:12px;letter-spacing:.12em;text-transform:uppercase;margin:4px 8px 10px;color:#85ffdd}
+.bb-menu button,.bb-menu a{width:100%;display:flex;gap:12px;align-items:center;text-align:left;padding:13px 12px;border:0;color:#f5fbff;background:transparent;border-radius:12px;text-decoration:none;cursor:pointer;font:600 13px/1.4 system-ui}
+.bb-menu button:hover,.bb-menu a:hover{background:#6fffe522}
+.bb-menu span{display:block;color:#a3bec8;font-size:11px;line-height:1.5;margin:6px 9px 3px}
+.bb-user-panel{position:fixed;z-index:430;right:clamp(12px,2vw,38px);top:clamp(75px,10vh,110px);width:min(370px,calc(100vw - 24px));padding:22px;border:1px solid #6de8d852;border-radius:24px;background:linear-gradient(138deg,#09222cf5,#151428f5);box-shadow:0 20px 90px #000b;backdrop-filter:blur(24px)}
+.bb-user-panel h2{font-size:22px;letter-spacing:-.03em;margin:0 0 4px}.bb-user-panel p{font-size:12px;line-height:1.6;color:#9fbcc4;margin:0 0 18px}.bb-user-panel label{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:12px 0;border-top:1px solid #b2eddd1b;font-size:13px}.bb-user-panel input{width:19px;height:19px;accent-color:#41ebc0}.bb-user-panel .bb-close{position:absolute;right:17px;top:15px;border:0;background:#8efbe71c;border-radius:50%;width:30px;height:30px;color:#fff;cursor:pointer}
+.bb-guided-link{display:inline-flex;align-items:center;gap:8px;justify-content:center;white-space:nowrap}
+.bb-guided-link .bb-icon{width:17px;height:17px}
+/* Both shells share the same frosted surface tokens. Keep the approved hero's glass untouched. */
+body:not(.bb-workspace) .capsule-nav,body.bb-workspace .main-nav{background:var(--bb-ui-surface);border:1px solid var(--bb-ui-border);backdrop-filter:blur(20px);-webkit-backdrop-filter:blur(20px);box-shadow:inset 0 1px 0 #e4fffa16,0 9px 28px #0005}
+body.bb-workspace .topbar{position:sticky;top:0;z-index:60;max-width:none;width:100%;min-height:75px;transition:transform .22s ease,background .22s ease;background:linear-gradient(#031012d9,#03101286);backdrop-filter:blur(14px)}
+body.bb-workspace .brand-hex{width:45px;height:45px}
+body.bb-workspace .topbar.bb-nav-hidden{transform:translateY(-100%)}
+body:not(.bb-workspace) .topbar{background:linear-gradient(#031012ba,#03101231);backdrop-filter:blur(10px);border-radius:0 0 12px 12px}
+body.bb-workspace .mobile-dock{z-index:71}
+body.bb-workspace .mobile-dock button .bb-icon,body.bb-workspace .mobile-dock a .bb-icon{height:21px;width:21px}
+body.bb-workspace .content-shell{padding-bottom:max(95px,calc(78px + env(safe-area-inset-bottom,0px)))}
+body.bb-workspace.bb-compact .page-intro{margin-bottom:14px}
+/* Gentle highlight on brand, never obscures logo. */
+body:not(.bb-reduce-motion) .bb-home-shine{position:relative;isolation:isolate}
+body:not(.bb-reduce-motion) .bb-home-shine::after{content:"";position:absolute;inset:0;pointer-events:none;background:linear-gradient(105deg,transparent 18%,rgba(166,255,242,.04) 43%,rgba(213,184,255,.21) 50%,transparent 60%);transform:translateX(-160%);animation:bb-sweep 13s 2s infinite ease-in-out;mix-blend-mode:screen}
+@keyframes bb-sweep{0%,80%{transform:translateX(-160%)}90%,100%{transform:translateX(160%)}}
+body.bb-reduce-motion *,body.bb-reduce-motion *::before,body.bb-reduce-motion *::after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important;scroll-behavior:auto!important}
+@media (prefers-reduced-motion:reduce){.bb-home-shine::after{display:none!important}}
+/* Responsive navigation: no clipping at tablet widths. */
+@media(max-width:1190px){body.bb-workspace .main-nav [data-route="research"],body.bb-workspace .main-nav [data-route="forge"],body:not(.bb-workspace) .capsule-nav a.bb-nav-long{display:none!important}}
+@media(max-width:790px){body.bb-workspace .topbar{background:linear-gradient(#031012ba,#0310124c);min-height:70px}body.bb-workspace .main-nav{display:none}body.bb-workspace .brand-hex{width:39px;height:39px}body.bb-workspace .content-shell{width:calc(100% - 24px)}body:not(.bb-workspace) .bb-guided-link{display:none!important}.bb-menu{right:-10px}.bb-user-panel{top:78px}}
+
+.bb-lab-tools{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.bb-mobile-more{display:none}
+@media(max-width:790px){.bb-mobile-more:not([hidden]){display:grid;position:fixed;z-index:80;bottom:calc(100px + env(safe-area-inset-bottom,0px));right:12px;padding:10px;border:1px solid #8df8de65;border-radius:18px;background:linear-gradient(130deg,#0c282cef,#151632f6);backdrop-filter:blur(24px);box-shadow:0 20px 50px #0009;gap:4px}.bb-mobile-more button{padding:14px 18px;text-align:left;background:transparent;border:0;color:#f1fffd;border-radius:9px}.bb-mobile-more button:hover{background:#42deb62b}.bb-guided-link{display:none}}
+@media(max-width:700px){body:not(.bb-workspace) .capsule-nav a:not(:first-child):not([data-part="navExplorer"]){display:none!important}body:not(.bb-workspace) .capsule-nav a[data-part="navExplorer"]{display:inline-flex!important}body:not(.bb-workspace) .topbar{min-height:72px}body:not(.bb-workspace) .brand-icon{width:39px;height:39px}}

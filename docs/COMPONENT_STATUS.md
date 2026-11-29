@@ -24,3 +24,17 @@
 - Connect production DLS/BNB1 parser to live examples; add dictionary version policy and full-on-wire comparison.
 - Responsive performance benchmarking on physical Galaxy browser, viewport and safe-area.
 - Provide a separate authorized Pages preview path; current deployment environment restricts non-main branches.
+
+
+## v1.2 components pending review
+- [x] Same screen names and shared shell accent on Home / Workspace.
+- [x] User preferences vs Developer Studio entry; no claimed protection.
+- [x] Desktop opt-in auto-hide header, motion preferences, optional compact spacing.
+- [x] Interactive Memory & Bit Map testbed, VM16 word, 16 editable bits, 2 byte endianness, virtual registers.
+- [x] Research XOR bitwise live breakdown; not encryption.
+- [x] 4-glyph container sketch with editable background, not encoded data.
+- [x] Original theme-aligned SVG artwork for comparison examples.
+- [ ] Full deterministic animated transport/decoder/packet simulator.
+- [ ] Multi-glyph wire serialization and versioned nested dictionary recipes.
+- [ ] Authentic project ROM/file-size audit and baseline benchmark reproducibility.
+- [ ] Formal dev page authentication separate from public Pages.

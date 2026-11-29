@@ -43,3 +43,11 @@
 - All new features remain Development / Experimental pending user review. Never overwrite Home to incorporate labs.
 
 - Explorer uses mobile-friendly `Known Projects / Number Bases / Real Benchmark` tabs (one visible panel at a time) to avoid endless scrolling.
+
+## Development v1.2 — scoped UX + mechanics blueprint (awaiting user acceptance)
+- Canonical `home-approved-original.html` remains unchanged, SHA256 pinned in `project-manifest.json`.
+- Header navigation is standardized to Home / Discover / Live Lab / Explorer / Forge / Research. Icon and settings prototype separate User preferences from Development Studio without claiming auth.
+- `docs/BLUEPRINT_V12_HE.md` is the current ordered implementation plan and decision register; `design/blueprint-v12.html` is the interactive review board.
+- Additive lab modules: `assets/memory-lab.js` (computed VM16 bit/byte/register map), `assets/labs-v12.js` (XOR bit breakdown + composite glyph visual sketch); these do not change the approved codec or pretend to show physical RAM.
+- Original project art at `assets/projects/*.svg`; art is a local brand-consistent illustration rather than official project logos.
+- Development-only until reviewed on phone. No merge/deployment to main.
