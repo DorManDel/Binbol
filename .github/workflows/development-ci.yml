@@ -1,0 +1,47 @@
+name: BinBol Development — smoke tests and preview artifact
+on:
+  push:
+    branches: [development]
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  preview:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Check project structure and source
+        run: |
+          node --check assets/app.js
+          node --check assets/enhancements.js
+          python3 - <<'PY'
+          from pathlib import Path
+          import json, hashlib
+          manifest=json.loads(Path('project-manifest.json').read_text())
+          baseline=Path('home-approved-original.html').read_bytes()
+          assert hashlib.sha256(baseline).hexdigest()==manifest['approved_home_sha256'], 'Approved home changed'
+          home=Path('index.html').read_text()
+          assert home.count('href="workspace.html#lab"') >= 1
+          assert home.count('href="workspace.html#discover"') >= 1
+          work=Path('workspace.html').read_text()
+          for path in ('assets/enhancements.css','assets/enhancements.js','dev.html'):
+              assert Path(path).is_file(), f'Missing {path}'
+          for ident in ('v11Projects','v11MessageInput','v11NetworkFold','screen-explorer'):
+              assert ident in work, f'Missing component {ident}'
+          print('Structure & approved Home checks passed.')
+          PY
+      - name: Upload downloadable staging snapshot
+        uses: actions/upload-artifact@v4
+        with:
+          name: binbol-development-preview
+          path: |
+            index.html
+            workspace.html
+            BinBol-All-in-One-Preview.html
+            home-approved-original.html
+            assets/
+            dev.html
+            docs/
+            project-manifest.json
+            README.md
+          retention-days: 21
