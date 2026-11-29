@@ -19,6 +19,10 @@ jobs:
           node --check assets/memory-lab.js
           node --check assets/labs-v12.js
           node tests/memory-core.test.cjs
+          node --check assets/site-shell-v14.js
+          node --check assets/experience-v14.js
+          python3 build_standalone.py
+          node tests/site-shell-v14.test.cjs
           python3 - <<'PY'
           from pathlib import Path
           import json, hashlib
@@ -43,6 +47,8 @@ jobs:
             index.html
             workspace.html
             BinBol-All-in-One-Preview.html
+            BinBol-All-in-One-v1.4.html
+            build_standalone.py
             BinBol-All-in-One-v1.2.html
             home-approved-original.html
             assets/

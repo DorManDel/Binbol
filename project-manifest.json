@@ -1,6 +1,6 @@
 {
   "project": "BinBol",
-  "release": "development-v1.2",
+  "release": "development-v1.4",
   "approved_home_sha256": "9a4d33e556d7b81867848fc0691bd554b3059f0f222b544130ff9424da54686f",
   "home": "index.html",
   "home_original": "home-approved-original.html",
@@ -19,10 +19,15 @@
     "bitfield_memory_simulator",
     "forge_composite_preview",
     "xor_bit_view",
-    "original_project_art"
+    "original_project_art",
+    "canonical_site_wrapper_v14",
+    "interactive_two_computer_teaching_packet_v14",
+    "forge_tile_backgrounds_prototype",
+    "forge_pixel_editor_prototype"
   ],
   "security_note": "Source visibility of static dev tools is not access control",
   "status": "development",
-  "blueprint": "docs/BLUEPRINT_V12_HE.md",
-  "review_status": "pending user review"
+  "blueprint": "docs/REQUEST_MATRIX_V14_HE.md",
+  "review_status": "pending user review",
+  "wrapper": "docs/WRAPPER_CONTRACT_V14.md"
 }
