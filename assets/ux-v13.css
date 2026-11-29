@@ -1,0 +1,133 @@
+/* BinBol v1.3 — approved Home retained, shared stable shell and compact readable labs */
+:root{--bb-header-height:76px;--bb-shell-width:1380px;--bb-nav-glass:rgba(4,23,29,.86)}
+/* The previous sheen was an unmasked rectangle. Remove it everywhere. */
+.bb-home-shine::after,.bb-home-shine::before{content:none!important;display:none!important}
+.topbar,body.bb-workspace .topbar,body:not(.bb-workspace) .topbar{height:var(--bb-header-height)!important;min-height:var(--bb-header-height)!important;max-height:none!important;width:100%!important;margin:0!important;padding:0 clamp(18px,3.3vw,46px)!important;display:grid!important;grid-template-columns:minmax(160px,1fr) auto minmax(160px,1fr)!important;align-items:center!important;gap:14px!important;border-radius:0!important;background:linear-gradient(180deg,rgba(2,16,20,.89),rgba(2,16,20,.7))!important;backdrop-filter:blur(19px)!important;-webkit-backdrop-filter:blur(19px)!important;border-bottom:1px solid rgba(128,229,213,.12)!important;box-sizing:border-box!important}
+.topbar .brand{font-size:22px!important;line-height:1!important;display:inline-flex!important;align-items:center!important;gap:10px!important;min-height:50px!important;letter-spacing:-.055em}
+.topbar .brand-icon,.topbar .brand-hex,.topbar .brand svg.brand-icon,.topbar .brand svg.brand-hex{display:block!important;width:44px!important;height:44px!important;min-width:44px!important;max-width:44px!important;flex-shrink:0!important}
+.topbar .capsule-nav,.topbar .main-nav{height:50px!important;min-height:50px!important;display:flex!important;align-items:center!important;justify-content:center!important;gap:3px!important;margin:0!important;padding:5px!important;background:rgba(4,25,31,.82)!important;border:1px solid rgba(127,231,218,.25)!important;box-shadow:inset 0 1px 0 #e4fffa15,0 9px 28px #0003!important;border-radius:999px!important}
+.topbar .capsule-nav a,.topbar .main-nav a,.topbar .main-nav button{font-size:12px!important;line-height:1!important;padding:12px 14px!important;min-height:38px!important;display:inline-flex!important;align-items:center!important;justify-content:center!important}
+.topbar .nav-item,.topbar .capsule-nav a{border-radius:99px}
+.topbar .top-actions,.topbar .nav-actions{justify-self:end!important;display:flex;gap:9px;align-items:center}
+.topbar .icon-btn,.topbar .round-link,.topbar .bb-menu-trigger{width:43px!important;height:43px!important;min-width:43px!important;min-height:43px!important;border-radius:50%!important;display:grid!important;place-items:center!important}
+.bb-brand-symbol{width:21px!important;height:21px!important;fill:currentColor!important;stroke:none!important}
+.bb-control-help{border:0;background:transparent;padding:5px;min-width:26px;min-height:26px;display:inline-grid;place-items:center;color:#80e7d6;vertical-align:middle;border-radius:50%;cursor:help;outline-offset:2px}
+.bb-control-help svg{width:16px!important;height:16px!important}
+.bb-control-help:hover,.bb-control-help:focus-visible{background:#41f5c326}
+.bb-help-pop{position:fixed;z-index:600;max-width:min(360px,calc(100vw - 26px));padding:16px 18px;border-radius:16px;border:1px solid #7ce9d66d;color:#e3fffb;background:linear-gradient(130deg,rgba(6,34,40,.99),rgba(16,20,43,.99));box-shadow:0 25px 60px #0009;line-height:1.5;font:13px/1.6 system-ui;box-sizing:border-box}
+.bb-help-pop[hidden]{display:none}
+.bb-help-pop strong{display:block;color:#55f4d3;font-size:13px;margin-bottom:5px}
+.bb-help-pop .bb-help-close{position:absolute;right:10px;top:7px;border:none;background:transparent;color:#c8e9ea;font-size:20px;cursor:pointer}
+/* Shine is optical light on the outlines of letters only (not a sweeping tile). */
+@keyframes bb-letter-glow{0%,77%,100%{filter:drop-shadow(0 0 0 transparent) brightness(1)}83%{filter:drop-shadow(0 0 7px #57f9dd85) brightness(1.27)}90%{filter:drop-shadow(0 0 4px #bcb2ff4c) brightness(1.12)}}
+@keyframes bb-glyph-glow{0%,80%,100%{filter:drop-shadow(0 0 5px #4afad427) brightness(1)}87%{filter:drop-shadow(0 0 12px #b8aaff9a) brightness(1.21)}}
+body:not(.bb-reduce-motion) .tagline,body:not(.bb-reduce-motion) .hero-content h1{animation:bb-letter-glow 14s ease-in-out infinite!important}
+body:not(.bb-reduce-motion) .logo-frame .word-svg,body:not(.bb-reduce-motion) .wordmark .word-svg{animation:bb-glyph-glow 17s ease-in-out infinite!important}
+/* Compact shell: remove excessive distance, not content. */
+body.bb-workspace .content-shell{padding-top:clamp(12px,2vh,20px)!important;padding-bottom:92px!important}
+body.bb-workspace .section-eyebrow{margin-bottom:6px!important;font-size:10px}
+body.bb-workspace .page-intro{margin:0 0 14px!important;gap:12px!important;align-items:flex-end}
+body.bb-workspace .page-intro h2{font-size:clamp(30px,3.0vw,44px)!important;line-height:1.08!important;margin:0 0 7px!important}
+body.bb-workspace .page-intro p{font-size:13px!important;line-height:1.43!important;max-width:680px!important}
+body.bb-workspace .microbadge{display:none!important}
+body.bb-workspace .glass-panel{border-color:rgba(141,230,218,.24)!important;background:linear-gradient(129deg,rgba(8,34,41,.71),rgba(7,17,36,.81) 65%,rgba(37,22,59,.62))!important;box-shadow:inset 0 1px 0 #d5fffa24,0 22px 65px #0005!important}
+body.bb-workspace .story-layout{grid-template-columns:minmax(0,1.56fr) minmax(0,.74fr)!important;gap:14px!important}
+body.bb-workspace .story-card{min-height:360px!important;padding:18px 21px!important}
+body.bb-workspace .story-focus{min-height:286px!important}
+body.bb-workspace .story-visual{min-height:88px!important;margin:4px 0!important}
+body.bb-workspace .story-stepbar{margin-bottom:10px!important}
+body.bb-workspace .story-focus h3{font-size:clamp(20px,2.15vw,27px)!important}
+body.bb-workspace .story-focus p{font-size:12px!important;line-height:1.42!important}
+body.bb-workspace .story-controls{padding-top:13px!important}
+body.bb-workspace .aside-stack{gap:12px!important}
+body.bb-workspace .metric-card,body.bb-workspace .plain-explain{min-height:0!important;padding:16px 18px!important}
+body.bb-workspace .big-stat{font-size:clamp(48px,5vw,73px)!important;margin:12px 0 2px!important}
+/* Lab: primary state first; drill-down stays optional. */
+body.bb-workspace .lab-scenario-bar{margin:0 0 12px!important;padding:11px 13px!important}
+body.bb-workspace .eight-steps{gap:6px!important;margin:0 0 12px!important;grid-template-columns:repeat(8,minmax(0,1fr))!important}
+body.bb-workspace .eight-steps button{min-width:0!important;min-height:71px!important;padding:7px 4px!important}
+body.bb-workspace .eight-steps button svg{width:20px!important;height:20px!important}
+body.bb-workspace .eight-steps button span{font-size:10px!important}
+body.bb-workspace .dual-pane{min-height:190px!important;padding:16px 19px!important}
+body.bb-workspace .pane-main{min-height:117px!important}
+body.bb-workspace .advanced-drawer{margin:8px 0!important}
+body.bb-workspace #bbMemoryLab:not([open]){margin:8px 0!important}
+/* Explorer: left picker, right result, art deliberately not auto-approved. */
+body.bb-workspace #screen-explorer .v11-block{margin-top:12px!important}
+body.bb-workspace #screen-explorer .v11-block-title{margin-bottom:8px!important}
+body.bb-workspace #screen-explorer .v11-block-title h3{font-size:23px!important;margin:4px 0!important}
+body.bb-workspace #screen-explorer .v11-projects{grid-template-columns:1fr!important;gap:6px!important;margin:0!important;align-content:start}
+body.bb-workspace #screen-explorer .v11-project{min-height:52px!important;padding:7px 11px!important}
+body.bb-workspace #screen-explorer .v11-project-symbol{width:34px;height:34px}
+body.bb-workspace #screen-explorer .v11-project small{margin-top:1px}
+body.bb-workspace #screen-explorer .v11-project-art{height:124px!important;max-width:180px;margin:auto}
+body.bb-workspace #screen-explorer .v11-project-art svg{max-height:100px!important}
+body.bb-workspace #screen-explorer .v11-display{padding:16px!important;grid-template-columns:minmax(110px,.32fr) minmax(0,1fr)!important;gap:15px!important}
+body.bb-workspace #screen-explorer .v11-big-count{font-size:clamp(35px,4vw,58px)!important;margin:6px 0!important}
+body.bb-workspace #screen-explorer .v11-file-picker{margin-top:8px!important}
+body.bb-workspace #screen-explorer .v11-explorer-tabs{margin:4px 0 12px!important}
+body.bb-workspace #screen-explorer .v11-explorer-tabs button{padding:10px 7px!important}
+.bb-explorer-side-grid{display:grid;grid-template-columns:minmax(172px,240px) minmax(0,1fr);gap:14px;align-items:start}
+.bb-explorer-header{display:flex;justify-content:space-between;align-items:center;gap:12px}
+.bb-explorer-header .v11-status{display:none}
+.bb-asset-review-note{font-size:10px;color:#b2cbd0;margin-top:5px}
+.bb-test-file-button{display:inline-flex;gap:8px;align-items:center;padding:9px 12px;border-radius:12px;background:#0b2d31;border:1px solid #5df5d74a;color:#cbfdf2;font-size:12px;cursor:pointer}
+/* Research tabs use one major experiment at a time. */
+.bb-research-tabs{display:flex;gap:8px;margin:4px 0 13px;padding:5px;background:#091f26cc;border:1px solid #66e7db33;border-radius:16px}
+.bb-research-tabs button{flex:1;border:none;border-radius:12px;padding:12px 8px;background:transparent;color:#b2cbd2;font-weight:650;cursor:pointer}
+.bb-research-tabs button[aria-selected=true]{background:#42d8bb28;color:#ddfff8;box-shadow:inset 0 0 0 1px #7cf8db62}
+#screen-research[data-bb-research="hash"] .research-layout>*:not([data-section="hashing"]),#screen-research[data-bb-research="mix"] .research-layout>*:not([data-section="scramble"]),#screen-research[data-bb-research="roadmap"] .research-layout>*:not([data-section="roadmap"]){display:none!important}
+#screen-research .research-layout{display:block!important;max-width:950px;margin:auto}
+/* Plain action controls instead of excessive button outlines */
+body.bb-workspace .btn-secondary,body.bb-workspace .pill-info{border-color:#8defdf2d!important;box-shadow:none!important}
+body.bb-workspace .btn-secondary:hover,body.bb-workspace .pill-info:hover{background:#5ef7d518!important;border-color:#64ebd85e!important}
+@media(max-width:1090px){.topbar .capsule-nav,.topbar .main-nav{gap:0!important}.topbar .capsule-nav a,.topbar .main-nav a,.topbar .main-nav button{padding:11px 9px!important}}
+@media(max-width:790px){:root{--bb-header-height:70px}
+.topbar,body.bb-workspace .topbar,body:not(.bb-workspace) .topbar{grid-template-columns:minmax(0,1fr) auto!important;padding:0 13px!important}
+.topbar .brand{font-size:21px!important}.topbar .brand-icon,.topbar .brand-hex,.topbar .brand svg.brand-icon,.topbar .brand svg.brand-hex{width:42px!important;height:42px!important;min-width:42px!important;max-width:42px!important}
+.topbar .main-nav{display:none!important}
+.topbar .capsule-nav{height:46px!important;min-height:46px!important;gap:0!important}
+.topbar .capsule-nav a{font-size:12px!important;padding:10px 9px!important;min-height:34px!important}
+body.bb-workspace .content-shell{padding-top:10px!important}
+body.bb-workspace .page-intro{align-items:flex-start!important}
+body.bb-workspace .page-intro h2{font-size:clamp(28px,7vw,40px)!important}
+body.bb-workspace .story-layout{grid-template-columns:1fr!important}
+body.bb-workspace .story-card{min-height:310px!important}
+body.bb-workspace .story-focus{min-height:240px!important}
+body.bb-workspace .story-visual{min-height:78px!important}
+body.bb-workspace .aside-stack{display:grid!important;grid-template-columns:repeat(2,minmax(0,1fr))!important}
+body.bb-workspace .metric-card,body.bb-workspace .plain-explain{padding:12px!important}
+body.bb-workspace .big-stat{font-size:44px!important}
+body.bb-workspace .eight-steps{grid-template-columns:repeat(4,minmax(0,1fr))!important}
+body.bb-workspace #screen-explorer .v11-projects{grid-template-columns:repeat(5,minmax(140px,1fr))!important;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:thin;padding-bottom:7px}
+body.bb-workspace #screen-explorer .v11-project{scroll-snap-align:start}
+.bb-explorer-side-grid{display:block}
+body.bb-workspace #screen-explorer .v11-display{grid-template-columns:1fr!important;gap:10px!important}
+body.bb-workspace #screen-explorer .v11-project-art{height:95px!important}
+body.bb-workspace #screen-explorer .v11-project-art svg{max-height:78px!important}
+}
+@media(max-width:490px){.topbar .capsule-nav{min-width:0!important}.topbar .capsule-nav a{padding:8px!important}.topbar .icon-btn,.topbar .round-link,.topbar .bb-menu-trigger{width:40px!important;height:40px!important;min-width:40px!important;min-height:40px!important}
+body.bb-workspace .page-intro h2{font-size:clamp(27px,7vw,34px)!important}
+body.bb-workspace .aside-stack{grid-template-columns:1fr!important}
+body.bb-workspace .story-focus{min-height:226px!important}
+body.bb-workspace #screen-explorer .v11-projects{grid-template-columns:repeat(5,156px)!important}
+}
+@media(prefers-reduced-motion:reduce){.tagline,.hero-content h1,.logo-frame .word-svg,.wordmark .word-svg{animation:none!important}}
+.bb-guided-state{display:flex;align-items:center;gap:14px;justify-content:space-between;background:#0c3732;border:1px solid #55f0c477;border-radius:13px;padding:10px 13px;margin:0 0 12px;color:#d5fff1;font-size:12px}
+.bb-guided-state>span{font:700 10px ui-monospace,monospace;color:#43f5c0;white-space:nowrap}
+.bb-guided-state>strong{font-size:12px;font-weight:500}
+.bb-guided-state button{background:transparent;border:1px solid #7be4d963;border-radius:9px;padding:7px 9px;white-space:nowrap}
+.bb-lab-stage-intro{display:flex;align-items:center;gap:8px;font-size:11px;color:#aeeadd;margin:0 0 7px}
+.bb-lab-quick{display:none}
+.bb-research-warning{font-size:12px;color:#ffddac;line-height:1.5}
+.bb-whatif{margin-top:15px;display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;border-top:1px solid #89e3d332;padding-top:16px;font-size:12px}
+.bb-whatif>div{flex:1;min-width:185px}.bb-whatif p{color:#9cb8bd;font-size:11px;line-height:1.5;margin:3px 0}.bb-whatif label{font-size:11px;display:flex;align-items:center;gap:8px}.bb-whatif select{background:#09242b;border:1px solid #71d7d159;color:#e6fffc;border-radius:9px;padding:9px;max-width:280px}.bb-whatif output{color:#56edc1;font-weight:700;font-size:14px}
+.bb-forge-next{margin-top:13px;padding:15px;background:#0928328c;border-radius:14px;border:1px solid #85f0d33b}.bb-forge-next>strong{font-size:13px}.bb-forge-next p{font-size:11px;color:#a6c6c9;line-height:1.5}.bb-forge-pipeline{display:flex;align-items:center;gap:7px;flex-wrap:wrap;margin:11px 0}.bb-forge-pipeline span{border:1px solid #6edbc748;border-radius:8px;padding:8px;color:#d8f9f2;font-size:11px}.bb-forge-pipeline b{color:#51f0c9}
+@media(max-width:790px){.bb-guided-state{flex-wrap:wrap}.bb-guided-state>strong{flex:1}.bb-whatif label{flex-wrap:wrap}.bb-explorer-side-grid{min-width:0}}
+
+/* Three aligned header elements at phone widths. */
+@media(max-width:790px){.topbar,body.bb-workspace .topbar,body:not(.bb-workspace) .topbar{grid-template-columns:minmax(105px,1fr) auto auto!important;gap:7px!important;padding:0 12px!important}.topbar .top-actions{gap:6px!important}.topbar .brand{font-size:19px!important;gap:6px!important}.topbar .brand-icon,.topbar .brand-hex,.topbar .brand svg.brand-icon,.topbar .brand svg.brand-hex{width:38px!important;height:38px!important;min-width:38px!important;max-width:38px!important}}
+@media(max-width:430px){.topbar .capsule-nav a{font-size:11px!important;padding:8px!important}.topbar .brand{font-size:18px!important}.topbar .icon-btn,.topbar .round-link,.topbar .bb-menu-trigger{width:36px!important;height:36px!important;min-height:36px!important;min-width:36px!important}}
+
+/* Replay is a developer control, not part of public Home. */
+[data-dev-only]{display:none!important}body.bb-debug-mode [data-dev-only]{display:grid!important}

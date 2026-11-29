@@ -43,3 +43,7 @@ Browser smoke tests were run with inline assets at 390px, 768px and 1365px, plus
 - `home-approved-original.html` must remain byte-identical. SHA-256 is pinned in `project-manifest.json`.
 - All additive v1.2 features are in `assets/ux-v12.*`, `assets/memory-*`, `assets/labs-v12.*`; remove these references to roll back the v1.2 feature layer.
 - `docs/BLUEPRINT_V12_HE.md` is the detailed Hebrew engineering and UX plan.
+
+## Development v1.3 — UX checkpoint
+
+Open `index.html` for the approved Home in the regular multi-file site, or open `BinBol-All-in-One-v1.3.html` for an offline one-file preview. The new `assets/ux-v13.css` and `assets/ux-v13.js` are layered patches, not a rewrite of the approved landing artwork. See `docs/UX_AUDIT_V13_HE.md` for what changed, tests and remaining work. The exact approved original is preserved as `home-approved-original.html`.
