@@ -46,6 +46,7 @@ function renderMessage(){const node=q('v11MessageInput');if(!node)return;const v
  q('v11GlyphPreview').replaceChildren(...Array.from(bytes.slice(0,44),byte=>{const el=document.createElement('span');el.className='v11-glyph';el.textContent=forms[byte&15];el.style.color=palette[byte>>>4];el.title=`Byte ${byte} / 0x${byte.toString(16).padStart(2,'0').toUpperCase()}`;return el}));
 }
 function init(){if(!q('v11Projects'))return;renderExample(examples[0]);renderMessage();
+ q('screen-explorer').querySelectorAll('[data-explore-tab]').forEach(button=>button.addEventListener('click',()=>{const tab=button.dataset.exploreTab; q('screen-explorer').dataset.exploreTab=tab; q('screen-explorer').querySelectorAll('[data-explore-tab]').forEach(b=>b.setAttribute('aria-pressed',String(b===button)));window.scrollTo({top:0,behavior:'instant'});}));
  q('v11Projects').addEventListener('click',e=>{const el=e.target.closest('[data-example]');if(!el)return;const example=examples.find(x=>x.id===el.dataset.example);if(example)renderExample(example)});
  q('v11LocalFile').addEventListener('change',e=>{const file=e.target.files?.[0];if(file)renderLocalFile(file)});
  q('v11MessageInput').addEventListener('input',renderMessage);

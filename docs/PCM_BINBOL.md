@@ -41,3 +41,5 @@
 - Metrics: distinguish display-token count vs byte savings vs measured protocol packet. No free dictionary; no unverified claims re encryption/security.
 - Dev mechanics inventory (17 demos) preserved in `dev.html` and `legacy/dev.html`; not all have been integrated.
 - All new features remain Development / Experimental pending user review. Never overwrite Home to incorporate labs.
+
+- Explorer uses mobile-friendly `Known Projects / Number Bases / Real Benchmark` tabs (one visible panel at a time) to avoid endless scrolling.

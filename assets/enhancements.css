@@ -64,3 +64,17 @@
 @media(max-width:1200px){.v11-projects{grid-template-columns:repeat(3,minmax(0,1fr))}}
 @media(max-width:790px){.v11-display{grid-template-columns:1fr;padding:17px}.v11-project-art{height:150px}.v11-project-art svg{max-height:125px}.v11-message-grid{grid-template-columns:1fr}.v11-block-title{flex-direction:column}.v11-projects{grid-template-columns:repeat(2,minmax(0,1fr))}.v11-metric-strip strong{font-size:16px}}
 @media(max-width:440px){.v11-fold{padding:0 14px 14px}.v11-fold summary{font-size:12px;line-height:1.4}.v11-fold summary>span:last-child{font-size:8px}.v11-project{min-height:61px;padding:8px;gap:7px}.v11-project b{font-size:11px}.v11-project small{font-size:9px}.v11-project-symbol{width:34px;height:34px}.v11-project-symbol svg{width:23px!important;height:23px!important}.v11-display-heading{font-size:13px}.v11-status{font-size:9px}.v11-metric-strip{gap:6px}.v11-metric-strip>div{padding:8px}.v11-metric-strip strong{font-size:13px}.v11-network-visual{padding:10px;gap:6px}.v11-computer svg{width:46px!important;height:46px!important}.v11-computer strong{font-size:10px}.v11-computer small,.v11-network-middle small{font-size:9px}}
+
+/* Compact route-level explorer navigation, to prevent a single very long page on phones. */
+.v11-explorer-tabs{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;padding:6px;margin:12px 0 17px;background:#092027a8;border:1px solid #8fceca39;border-radius:19px}
+.v11-explorer-tabs button{appearance:none;border:1px solid transparent;border-radius:14px;color:#a9c7c9;background:transparent;padding:12px 8px;font-size:13px;font-weight:670;cursor:pointer}
+.v11-explorer-tabs button[aria-pressed="true"]{border-color:#66f6d471;color:#e5fff3;background:linear-gradient(115deg,#1d78665e,#2c356d5b);box-shadow:inset 0 1px 1px #aaffeb29}
+#screen-explorer[data-explore-tab="archive"] .explorer-grid{display:none}
+#screen-explorer[data-explore-tab="archive"] #archiveExamples{display:block}
+#screen-explorer[data-explore-tab="representation"] .explorer-grid,
+#screen-explorer[data-explore-tab="benchmark"] .explorer-grid{display:grid;grid-template-columns:1fr}
+#screen-explorer[data-explore-tab="representation"] .explorer-card[data-section="benchmark"]{display:none}
+#screen-explorer[data-explore-tab="benchmark"] .explorer-card[data-section="bases"]{display:none}
+#screen-explorer[data-explore-tab="representation"] #archiveExamples,
+#screen-explorer[data-explore-tab="benchmark"] #archiveExamples{display:none}
+@media(max-width:510px){.v11-explorer-tabs{gap:4px;padding:4px}.v11-explorer-tabs button{font-size:10px;padding:11px 4px}}

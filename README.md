@@ -18,3 +18,5 @@ Archive token ratios are *displayed symbol counts only*. Repeating the text `pla
 ## Development / deployment
 
 Work on `development` branch. The repository currently restricts GitHub Pages deployments to `main`, so branch commits alone do not create a public Pages preview. A preview service / separate deploy environment is required for a public URL. Never merge without approval.
+
+Explorer switches between **Known Projects / Number Bases / Real Benchmark** without stacking all three panels vertically on mobile.
