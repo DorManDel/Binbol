@@ -119,6 +119,47 @@ body{--part-eyebrow:var(--mint);--part-wordmark:var(--cyan);--part-tagline:var(-
   .logo-frame {width:min(870px,100%);max-height:none!important;flex:0 0 auto;}
 }
 </style>
+<style id="binbol-v11-viewport-fix">
+/* BinBol v1.1 — safe viewport-fit patch. Approved visual identity is unchanged.
+   Compact only vertical geometry where actual browser height is constrained.
+   Keep CTAs entirely inside glass, not simply clipped by overflow:hidden. */
+@media (min-width:761px) {
+ .app-shell{height:100dvh;min-height:0;overflow:hidden}
+ .topbar{height:clamp(60px,9dvh,86px);flex:none}
+ .stage{flex:1;min-height:0;padding:clamp(7px,1.2dvh,16px) 20px clamp(9px,1.6dvh,20px);gap:0;overflow:hidden}
+ .hero-glass{height:100%;min-height:0!important;max-height:100%;flex:1;align-items:center}
+ .hero-inner{height:100%;min-height:0;justify-content:space-evenly;padding:clamp(10px,2dvh,32px) clamp(24px,4vw,70px);gap:clamp(2px,.5dvh,10px)}
+ .logo-frame{flex:0 1 auto!important;min-height:0;height:auto;max-height:clamp(105px,27dvh,224px)!important;width:min(990px,100%)}
+ .half-logo{min-height:0}
+ .half-logo svg{display:block;max-height:clamp(105px,27dvh,224px)!important;width:100%;height:auto}
+ .letter-codes{margin:0!important;padding:0;line-height:1.2}
+ .hero-eyebrow{margin:0!important}
+ .tagline{font-size:clamp(26px,min(3.55vw,5dvh),48px);margin:0!important;line-height:1.13}
+ .subline{margin:0!important;line-height:1.2}
+ .action-bar{margin:0!important;min-height:clamp(48px,8dvh,66px);flex:0 0 auto}
+}
+@media (min-width:761px) and (max-height:635px) {
+ .hero-inner{padding-block:7px}
+ .logo-frame,.half-logo svg{max-height:25dvh!important}
+ .tagline{font-size:clamp(22px,4.3dvh,34px)}
+ .action-bar{min-height:45px}
+}
+@media (max-width:760px) {
+ .app-shell{height:100dvh;min-height:0;overflow:hidden}
+ .stage{flex:1;min-height:0;padding-bottom:10px!important;overflow:hidden}
+ .hero-glass{height:100%;min-height:0;max-height:100%;flex:1}
+ .hero-inner{height:100%;min-height:0;justify-content:space-evenly;gap:clamp(2px,.5dvh,8px)!important}
+ .logo-frame{flex:0 1 auto;min-height:0}
+ .letter-codes{margin:0!important;padding:0}
+ .tagline,.subline{margin:0!important}
+ .action-bar{flex:0 0 auto;margin:2px 0!important}
+}
+@media (max-width:760px) and (max-height:750px){
+ .hero-inner{padding-block:6px}
+ .logo-frame{max-height:57dvh}
+ .action-bar{grid-template-rows:clamp(38px,6.3dvh,49px) 1px clamp(38px,6.3dvh,49px)}
+}
+</style>
 </head>
 <body>
 <div class="rain-wrap" aria-hidden="true"><canvas id="rain"></canvas><div class="rain-vignette"></div></div>
@@ -133,7 +174,7 @@ body{--part-eyebrow:var(--mint);--part-wordmark:var(--cyan);--part-tagline:var(-
 <g fill="none" stroke="#c49aff" stroke-width="2.4" stroke-linejoin="round" stroke-linecap="round"><path d="M57 42 63 35 69 42 63 49Z"/><path d="M75 35v14m-7-7h14"/><circle cx="62" cy="64" r="4"/><path d="M71 59 78 59 74.5 66Z"/></g>
 </svg><span>Bin<span class="brand-bol">Bol</span></span></a>
   <nav data-part="nav" class="capsule-nav" aria-label="Main navigation">
-    <a data-part="navHome" data-copy="navHome" data-link="navHome" href="index.html" class="is-current" aria-current="page">Home</a><a data-part="navExplorer" data-copy="navExplorer" data-link="navExplorer" href="workspace.html#explorer">Explorer</a><a href="workspace.html#lab" class="nav-mechanics" title="Mechanics Lab">Mechanics</a><a data-part="navExperiment" data-copy="navExperiment" data-link="navExperiment" href="workspace.html#explorer">Experiment</a><a data-part="navResearch" data-copy="navResearch" data-link="navResearch" href="workspace.html#research" target="_blank" rel="noopener noreferrer">Research</a>
+    <a data-part="navHome" data-copy="navHome" data-link="navHome" href="index.html" class="is-current" aria-current="page">Home</a><a data-part="navExplorer" data-copy="navExplorer" data-link="navExplorer" href="workspace.html#explorer">Explorer</a><a href="workspace.html#lab" class="nav-mechanics" title="Mechanics Lab">Mechanics</a><a data-part="navExperiment" data-copy="navExperiment" data-link="navExperiment" href="workspace.html#discover">Experiment</a><a data-part="navResearch" data-copy="navResearch" data-link="navResearch" href="workspace.html#research" target="_blank" rel="noopener noreferrer">Research</a>
   </nav>
   <div data-part="headerActions" class="top-actions"><button id="replay-logo" class="icon-btn dev-replay" type="button" data-dev-only aria-label="Replay wordmark animation" title="Dev: replay transformation"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M4 11a8 8 0 1 1 2.7 6M4 5v6h6"/></svg></button><a class="icon-btn github-icon" data-part="github" href="https://github.com/DorManDel/Binbol" target="_blank" rel="noopener noreferrer" title="BinBol on GitHub" aria-label="Open BinBol GitHub repository"><svg viewBox="0 0 24 24" fill="currentColor" stroke="none" aria-hidden="true"><path d="M12 .8a11.2 11.2 0 0 0-3.54 21.82c.56.11.76-.24.76-.54v-2.13c-3.1.67-3.76-1.32-3.76-1.32-.5-1.29-1.23-1.63-1.23-1.63-1.01-.7.08-.69.08-.69 1.12.08 1.7 1.15 1.7 1.15.99 1.7 2.61 1.21 3.25.93.1-.72.39-1.21.7-1.49-2.48-.28-5.09-1.24-5.09-5.53 0-1.22.44-2.22 1.15-3-.12-.28-.5-1.42.11-2.96 0 0 .94-.3 3.07 1.15a10.75 10.75 0 0 1 5.58 0c2.13-1.45 3.06-1.15 3.06-1.15.61 1.54.23 2.68.11 2.96.72.78 1.15 1.78 1.15 3 0 4.3-2.62 5.24-5.11 5.52.4.35.75 1.03.75 2.08v3.09c0 .3.2.65.77.54A11.2 11.2 0 0 0 12 .8Z"/></svg></a><button data-part="settingsControl" type="button" class="icon-btn" id="settings-open" title="Customize appearance" aria-label="Open appearance settings"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M4 17h16M9 4v6m6 4v6"/></svg></button><a data-part="headerCta" data-link="headerCta" class="header-cta" href="workspace.html#discover"><span data-copy="headerCta">Get started</span> <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12h15m-6-6 6 6-6 6"/></svg></a></div>
  </header>

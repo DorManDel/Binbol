@@ -31,3 +31,13 @@
 - Build stronger synchronized animations and deeper wire/packet accounting.
 - Add cross-page design tokens and safe export without losing original theme.
 - Decide a dedicated authenticated preview for developer tools; hidden URLs are not security.
+
+## Checkpoint: Development v1.1
+- Approved Home baseline: `home-approved-original.html` (byte-identical user upload). Never replace its design with v0.8 template.
+- Home hotfix: responsive **layout-only** CSS override and navigation semantic correction in `index.html`. Validate both CTA rects fully inside glass at 360×740, 390×844, 768×1024, 1180×730, 1440×900, plus shorter desktops.
+- Workspace routes: `workspace.html#discover`, `#lab`, `#explorer`, `#forge`, `#research`. These are the active experiences.
+- New in v1.1: interactive Project Archive, local file-size-only comparison, UTF-8 -> hex -> visual glyph reversible demo, two-machine shared-dictionary animation.
+- Project example sizes are *illustrative inputs*, not audited ROM measurements. Linux LOC is not a byte measurement; avoid percentages for Linux until actual archive loaded.
+- Metrics: distinguish display-token count vs byte savings vs measured protocol packet. No free dictionary; no unverified claims re encryption/security.
+- Dev mechanics inventory (17 demos) preserved in `dev.html` and `legacy/dev.html`; not all have been integrated.
+- All new features remain Development / Experimental pending user review. Never overwrite Home to incorporate labs.
